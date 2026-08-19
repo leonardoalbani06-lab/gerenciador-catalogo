@@ -1,6 +1,8 @@
 import { db } from "@/lib/db";
 import { CatalogoManager } from "./CatalogoManager";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const [produtos, categorias, marcas] = await Promise.all([
     db.produto.findMany({
