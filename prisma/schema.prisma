@@ -1,0 +1,40 @@
+// Schema do Gerenciador de Catálogo — ferramenta avulsa, independente
+// do projeto principal (Ferramenta de Orçamentos). Banco próprio.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Produto {
+  codigo       String   @id
+  descricao    String
+  unidade      String?
+
+  categorias   Categoria[]
+  marcas       Marca[]
+
+  atualizadoEm DateTime @updatedAt
+
+  @@map("produtos")
+}
+
+model Categoria {
+  id       String    @id @default(cuid())
+  nome     String    @unique
+  produtos Produto[]
+
+  @@map("categorias")
+}
+
+model Marca {
+  id       String    @id @default(cuid())
+  nome     String    @unique
+  produtos Produto[]
+
+  @@map("marcas")
+}
