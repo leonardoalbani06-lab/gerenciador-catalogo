@@ -1,12 +1,16 @@
 import { PrismaClient } from "@prisma/client";
 import { readFileSync } from "node:fs";
+import path from "node:path";
 
 const prisma = new PrismaClient();
 
-// Caminho absoluto pro catálogo real do projeto principal — só leitura,
-// nunca escreve nada lá.
-const CAMINHO_PRODUTOS_ORIGEM =
-  "C:\\Users\\leona\\Desktop\\Automação DClasse\\prisma\\seed-data\\produtos.json";
+// Cópia local do catálogo real do projeto principal (importada uma vez,
+// só leitura) — precisa estar dentro deste repositório pra funcionar
+// também em produção, não só na máquina de desenvolvimento.
+const CAMINHO_PRODUTOS_ORIGEM = path.join(
+  process.cwd(),
+  "prisma/seed-data/produtos.json"
+);
 
 type ProdutoOrigem = {
   codigo: string;
